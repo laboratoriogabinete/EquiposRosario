@@ -79,8 +79,11 @@ button:disabled{opacity:.6;cursor:wait}
   <div class="grid">
     <div id="g-nombre"><label class="req" for="nombre">Nombre</label><input type="text" id="nombre" name="nombre" autocomplete="given-name"><div class="err">Completá tu nombre.</div></div>
     <div id="g-apellido"><label class="req" for="apellido">Apellido</label><input type="text" id="apellido" name="apellido" autocomplete="family-name"><div class="err">Completá tu apellido.</div></div>
-    <div id="g-barrio"><label class="req" for="barrio">Barrio</label><select id="barrio" name="barrio"><option value="">Elegí tu barrio</option></select><div class="err">Elegí un barrio.</div></div>
+    <div id="g-barrio"><label class="req" for="barrio">Barrio</label><select id="barrio" name="barrio"><option value="">Elegí tu barrio</option></select><div class="err">Elegí un barrio.</div>
+      <label class="opt" style="display:inline-block;margin-top:10px"><input type="checkbox" id="fuera"><span>No vivo en Rosario</span></label></div>
     <div><label for="distrito">Distrito <span class="hint">(se completa solo)</span></label><input type="text" id="distrito" name="distrito" readonly placeholder="Según tu barrio"></div>
+    <div class="full extra" id="g-ciudad"><label class="req" for="ciudad">¿En qué ciudad vivís?</label><select id="ciudad" name="ciudad"><option value="">Elegí una ciudad</option></select><div class="err">Elegí tu ciudad.</div>
+      <input type="text" class="extra" id="ciudad-otra" name="ciudad_otra" placeholder="¿Cuál?"></div>
     <div id="g-nac"><label class="req" for="nac">Fecha de nacimiento</label><input type="date" id="nac" name="nacimiento" min="1920-01-01"><div class="err">Ingresá una fecha válida.</div></div>
     <div id="g-sexo"><span class="lbl req">Sexo</span>
       <div class="opts" role="radiogroup" aria-label="Sexo">
@@ -141,12 +144,20 @@ const AREAS = ["Intendencia","Jefatura de Gabinete","Secretaría General de la I
 const TEMAS = ["Deporte","Ecología","Infancias","Animales","Arte y Cultura","Urbanismo","Movilidad","Arquitectura","Tecnología","Inteligencia Artificial","Educación","Seguridad y Orden","Justicia","Economía","Leyes","Adultos Mayores","Juventudes","Salud y bienestar","Psicología","Discapacidad e Integración","Asociaciones Civiles","Vecinalismo","Comercio","Industria","Desarrollo Económico","Derechos Humanos","Economía Social","Ferias","Emprendedores","Clubes","Políticas Públicas","Espacios Públicos","Río y Naturaleza","Mejora de procesos","Datos abiertos","Investigación","Rosario Autónoma","ONG y Solidaridad","Otro"];
 const ACTS = ["Equipos de trabajo del Plan de Gobierno","Rondas de escucha ciudadana","Divulgación de la gestión en barrios","Otra (recomendá una)"];
 const $ = id => document.getElementById(id);
-const FUERA = "Vivo fuera de Rosario";
+const FUERA = "No vivo en Rosario";
+const CIUDADES = ["Granadero Baigorria","Ibarlucea","Funes","Roldán","Pérez","Soldini","Villa Gobernador Gálvez","Zavalla","Pueblo Esther","Capitán Bermúdez","Fray Luis Beltrán","San Lorenzo","Arroyo Seco"];
 
 const bs = $("barrio");
 BARRIOS.forEach(([n,d])=>{const o=new Option(n,n);o.dataset.d=d;bs.add(o)});
-bs.add(Object.assign(new Option(FUERA,FUERA),{}));
-bs.onchange=()=>{const o=bs.selectedOptions[0];$("distrito").value=!bs.value?"":bs.value===FUERA?"Fuera de Rosario":(o.dataset.d||"")};
+
+CIUDADES.forEach(c=>$("ciudad").add(new Option(c,c)));$("ciudad").add(new Option("Otra","Otra"));
+$("ciudad").onchange=()=>$("ciudad-otra").classList.toggle("on",$("ciudad").value==="Otra");
+const F=()=>$("fuera").checked;
+function refresh(){const f=F();bs.disabled=f;if(f){bs.value="";$("g-barrio").classList.remove("bad")}
+$("g-ciudad").classList.toggle("on",f);if(!f){$("ciudad").value="";$("ciudad-otra").classList.remove("on")}
+const o=bs.selectedOptions[0];$("distrito").value=f?"Fuera de Rosario":!bs.value?"":(o.dataset.d||"")}
+bs.onchange=refresh;$("fuera").onchange=refresh;
+
 
 AREAS.forEach(a=>$("area").add(new Option(a,a)));
 $("area").add(new Option("Otra área o ente","Otra"));
@@ -169,7 +180,7 @@ $("f").addEventListener("submit",async e=>{
   const tel=v("tel").replace(/[^\d]/g,"");
   const nac=$("nac").value;
   let bad=[
-    mark("g-nombre",!v("nombre")),mark("g-apellido",!v("apellido")),mark("g-barrio",!bs.value),
+    mark("g-nombre",!v("nombre")),mark("g-apellido",!v("apellido")),mark("g-barrio",!F()&&!bs.value),mark("g-ciudad",F()&&(!$("ciudad").value||($("ciudad").value==="Otra"&&!v("ciudad-otra")))),
     mark("g-nac",!nac||nac>$("nac").max||nac<"1920-01-01"),
     mark("g-sexo",!vals("sexo").length),
     mark("g-area",!$("area").value||($("area").value==="Otra"&&!v("area-otro"))),
@@ -180,7 +191,7 @@ $("f").addEventListener("submit",async e=>{
   if(bad.some(Boolean)){document.querySelector(".bad")?.scrollIntoView({behavior:"smooth",block:"center"});return}
   if($("web").value)return; // honeypot
   const d={
-    fecha_envio:new Date().toISOString(),nombre:v("nombre"),apellido:v("apellido"),barrio:bs.value,distrito:$("distrito").value,
+    fecha_envio:new Date().toISOString(),nombre:v("nombre"),apellido:v("apellido"),barrio:F()?FUERA+" ("+($("ciudad").value==="Otra"?v("ciudad-otra"):$("ciudad").value)+")":bs.value,distrito:$("distrito").value,
     fecha_nacimiento:nac,sexo:vals("sexo")[0],area:$("area").value==="Otra"?"Otra: "+v("area-otro"):$("area").value,
     funcion:v("funcion"),telefono:v("tel"),email:v("email"),
     tematicas:vals("tema").map(t=>t==="Otro"?"Otro: "+(v("tema-otro")||"sin detallar"):t).join(", "),
