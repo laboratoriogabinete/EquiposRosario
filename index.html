@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Equipos de gestión</title>
+<meta name="claude:search" content="Formulario de inscripción para un encuentro de gestión municipal. La persona completa datos personales, barrio, área de trabajo, temáticas de interés y actividades en las que quiere participar. Diseño en blanco con colores violeta, naranja, verde lima y celeste.">
+<style>
+:root{--vio:#650063;--nar:#FF7800;--lim:#A0E80F;--cel:#05A0FF;--tur:#29B2C1;--ink:#2a1530;--mut:#6b5a70;--line:#e5dde8;--bg:#faf7fb}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.45}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#fff}
+.bg i{position:absolute;border-radius:50%;opacity:.16}
+.bg i:nth-child(1){width:520px;height:520px;background:var(--vio);left:-180px;top:-200px}
+.bg i:nth-child(2){width:460px;height:460px;background:var(--nar);right:-160px;top:-120px}
+.bg i:nth-child(3){width:520px;height:520px;background:var(--lim);left:-220px;bottom:-240px}
+.bg i:nth-child(4){width:480px;height:480px;background:var(--cel);right:-180px;bottom:-200px}
+.bg i:nth-child(5){width:300px;height:300px;background:var(--tur);left:38%;bottom:-200px}
+.wrap{max-width:720px;margin:0 auto;padding:28px 16px 56px}
+header{text-align:center;margin-bottom:22px}
+header svg{width:84px;height:84px;display:block;margin:0 auto 10px}
+h1{margin:0;font-size:clamp(28px,6vw,40px);color:var(--vio);letter-spacing:-.5px}
+header p{margin:8px auto 0;max-width:520px;color:var(--mut)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 20px;margin-bottom:16px;box-shadow:0 2px 12px rgba(101,0,99,.06);border-top:5px solid var(--c,var(--vio))}
+.card:nth-of-type(1){--c:var(--vio)}.card:nth-of-type(2){--c:var(--nar)}.card:nth-of-type(3){--c:var(--cel)}.card:nth-of-type(4){--c:var(--lim)}
+.card h2{margin:0 0 14px;font-size:18px;color:var(--vio)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.full{grid-column:1/-1}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+label,.lbl{display:block;font-weight:600;font-size:14px;margin-bottom:5px}
+.req::after{content:" *";color:var(--nar)}
+.hint{font-weight:400;color:var(--mut);font-size:13px}
+input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{width:100%;font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(5,160,255,.35);border-color:var(--cel)}
+input[readonly]{background:#f4eff6;color:var(--vio);font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.opt span{display:inline-block;padding:8px 13px;border:1.5px solid var(--line);border-radius:999px;font-size:14px;background:#fff;transition:.12s}
+.opt input:checked+span{background:var(--vio);border-color:var(--vio);color:#fff}
+.opt input:focus-visible+span{outline:3px solid rgba(5,160,255,.5)}
+.opt:hover span{border-color:var(--nar)}
+.stack{display:grid;gap:8px}
+.stack .opt span{display:block;border-radius:12px;padding:11px 14px}
+.stack .opt input:checked+span{background:var(--cel);border-color:var(--cel)}
+.cnt{font-size:13px;color:var(--mut);margin-top:8px}
+.extra{margin-top:10px;display:none}
+.extra.on{display:block}
+.err{color:#b3261e;font-size:13px;margin-top:4px;display:none}
+.bad .err{display:block}.bad input[type=text],.bad input[type=email],.bad input[type=tel],.bad input[type=date],.bad select{border-color:#b3261e}
+button{font:inherit;font-weight:700;font-size:17px;width:100%;padding:15px;border:0;border-radius:14px;background:var(--nar);color:#fff;cursor:pointer;box-shadow:0 4px 0 #c45d00}
+button:hover{filter:brightness(1.05)}button:active{transform:translateY(2px);box-shadow:0 2px 0 #c45d00}
+button:disabled{opacity:.6;cursor:wait}
+.hp{position:absolute;left:-9999px}
+.ok{display:none;text-align:center;padding:36px 20px}
+.ok h2{color:var(--vio);font-size:26px;margin:10px 0}
+.ok svg{width:72px;height:72px}
+.demo{background:#fff4e5;border:1px solid var(--nar);color:#7a3d00;border-radius:12px;padding:10px 14px;font-size:13px;margin-bottom:14px;display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="wrap">
+<header>
+  <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 50V25A25 25 0 1 0 25 50Z" fill="#650063"/><path d="M50 50H75A25 25 0 1 0 50 25Z" fill="#FF7800"/><path d="M50 50H25A25 25 0 1 0 50 75Z" fill="#A0E80F"/><path d="M50 50V75A25 25 0 1 0 75 50Z" fill="#05A0FF"/></svg>
+  <h1>Equipos de gestión</h1>
+  <p>Completá el formulario para sumarte, sólo lleva 3 minutos</p>
+</header>
+
+<div class="demo" id="demo">Modo prueba: todavía no está conectado a Google Sheets. Las respuestas no se guardan.</div>
+
+<form id="f" novalidate>
+<input class="hp" type="text" name="web" id="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+<section class="card">
+  <h2>Tus datos</h2>
+  <div class="grid">
+    <div id="g-nombre"><label class="req" for="nombre">Nombre</label><input type="text" id="nombre" name="nombre" autocomplete="given-name"><div class="err">Completá tu nombre.</div></div>
+    <div id="g-apellido"><label class="req" for="apellido">Apellido</label><input type="text" id="apellido" name="apellido" autocomplete="family-name"><div class="err">Completá tu apellido.</div></div>
+    <div id="g-barrio"><label class="req" for="barrio">Barrio</label><select id="barrio" name="barrio"><option value="">Elegí tu barrio</option></select><div class="err">Elegí un barrio.</div></div>
+    <div><label for="distrito">Distrito <span class="hint">(se completa solo)</span></label><input type="text" id="distrito" name="distrito" readonly placeholder="Según tu barrio"></div>
+    <div id="g-nac"><label class="req" for="nac">Fecha de nacimiento</label><input type="date" id="nac" name="nacimiento" min="1920-01-01"><div class="err">Ingresá una fecha válida.</div></div>
+    <div id="g-sexo"><span class="lbl req">Sexo</span>
+      <div class="opts" role="radiogroup" aria-label="Sexo">
+        <label class="opt"><input type="radio" name="sexo" value="Femenino"><span>Femenino</span></label>
+        <label class="opt"><input type="radio" name="sexo" value="Masculino"><span>Masculino</span></label>
+        <label class="opt"><input type="radio" name="sexo" value="Otro"><span>Otro</span></label>
+        <label class="opt"><input type="radio" name="sexo" value="Prefiero no decir"><span>Prefiero no decir</span></label>
+      </div><div class="err">Elegí una opción.</div></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Tu lugar en la gestión</h2>
+  <div class="grid">
+    <div class="full" id="g-area"><label class="req" for="area">Secretaría o ente en el que trabajás</label><select id="area" name="area"><option value="">Elegí una opción</option></select><div class="err">Elegí tu secretaría o ente.</div>
+      <input type="text" class="extra" id="area-otro" name="area_otro" placeholder="¿Cuál?"></div>
+    <div class="full" id="g-funcion"><label class="req" for="funcion">Tu función <span class="hint">(ej.: director/a, equipo técnico)</span></label><input type="text" id="funcion" name="funcion"><div class="err">Contanos cuál es tu función.</div></div>
+    <div id="g-tel"><label class="req" for="tel">Teléfono de contacto</label><input type="tel" id="tel" name="telefono" inputmode="tel" autocomplete="tel" placeholder="341 1234567"><div class="err">Ingresá un teléfono válido.</div></div>
+    <div id="g-email"><label class="req" for="email">Email de contacto</label><input type="email" id="email" name="email" autocomplete="email" placeholder="nombre@correo.com"><div class="err">Ingresá un email válido.</div></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Tus temáticas de interés</h2>
+  <span class="lbl req">Elegí las que quieras <span class="hint">(al menos una)</span></span>
+  <div class="opts" id="temas"></div>
+  <div class="cnt" id="cnt-temas">0 elegidas</div>
+  <input type="text" class="extra" id="tema-otro" name="tema_otro" placeholder="Otra temática: detallala">
+  <div id="g-temas"><div class="err">Elegí al menos una temática.</div></div>
+</section>
+
+<section class="card">
+  <h2>¿Cómo querés participar?</h2>
+  <span class="lbl req">¿De cuál de estas actividades te gustaría participar? <span class="hint">(podés elegir más de una)</span></span>
+  <div class="stack" id="acts"></div>
+  <input type="text" class="extra" id="act-otra" name="actividad_otra" placeholder="Recomendanos otra actividad">
+  <div id="g-acts"><div class="err">Elegí al menos una actividad.</div></div>
+  <div style="margin-top:18px"><label for="idea">¿Querés aportarnos una idea para los próximos proyectos? <span class="hint">(opcional)</span></label><textarea id="idea" name="idea" maxlength="1500"></textarea></div>
+</section>
+
+<button type="submit" id="send">Enviar</button>
+<div class="err" id="gerr" style="text-align:center;margin-top:10px"></div>
+</form>
+
+<section class="card ok" id="ok">
+  <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 50V25A25 25 0 1 0 25 50Z" fill="#650063"/><path d="M50 50H75A25 25 0 1 0 50 25Z" fill="#FF7800"/><path d="M50 50H25A25 25 0 1 0 50 75Z" fill="#A0E80F"/><path d="M50 50V75A25 25 0 1 0 75 50Z" fill="#05A0FF"/></svg>
+  <h2>¡Gracias por sumarte!</h2>
+  <p>Recibimos tu respuesta. Nos vamos a poner en contacto con vos.</p>
+</section>
+</div>
+
+<script>
+// Pegá acá la URL de la aplicación web de Apps Script (termina en /exec)
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbwSBADbwYJUiWNIXdxlJ9fZyQttFSx89NuWP7sRL3YYbdKO9oIPafUZP1mMo-PbMJRv/exec";
+
+const BARRIOS = [["17 de Agosto", "Sudoeste"], ["23 de Febrero", "Oeste"], ["25 de Mayo", "Sudoeste"], ["7 de Septiembre", "Noroeste"], ["Abasto", "Centro"], ["Acindar", "Sudoeste"], ["Alberdi", "Norte"], ["Aldea", "Noroeste"], ["Alvear", "Sudoeste"], ["Antártida Argentina", "Noroeste"], ["Arroyito Oeste", "Norte"], ["ATE", "Sudoeste"], ["Azcuénaga", "Noroeste"], ["Azcuénaga Sur", "Oeste"], ["Banana", "Oeste"], ["Barrio Municipal", "Noroeste"], ["Barrio Olímpico", "Norte"], ["Belgrano", "Noroeste"], ["Belgrano Sur", "Oeste"], ["Bella Vista", "Oeste"], ["Bolatti", "Oeste"], ["Bosque de los Constituyentes", "Noroeste"], ["Carlos Casado", "Sudoeste"], ["Centro", "Centro"], ["Cinco Esquinas", "Oeste"], ["Cristalería", "Norte"], ["De La Carne", "Sur"], ["Domingo Matheu", "Sur"], ["Echesortu", "Centro"], ["Emaús", "Noroeste"], ["Empalme Graneros", "Noroeste"], ["España y Hospitales", "Sur"], ["Fisherton", "Noroeste"], ["Fisherton Este", "Noroeste"], ["Fisherton Industrial", "Noroeste"], ["Fisherton R", "Noroeste"], ["Floresta", "Norte"], ["Florida Norte", "Norte"], ["Francetti", "Oeste"], ["Godoy", "Oeste"], ["Grandoli y Gutiérrez", "Sur"], ["Hipotecario", "Oeste"], ["Hostal del Sol Este", "Noroeste"], ["Hostal del Sol Oeste", "Noroeste"], ["Hume", "Sudoeste"], ["Industrial", "Norte"], ["Irigoyen", "Sur"], ["Itatí", "Sudoeste"], ["Jardín", "Noroeste"], ["Jorge Cura", "Sudoeste"], ["Juan Pablo II", "Oeste"], ["La Antena", "Noroeste"], ["La Bombacha", "Noroeste"], ["La Cerámica", "Norte"], ["La Esperanza", "Norte"], ["La Florida", "Norte"], ["La Granada", "Sudoeste"], ["La Guardia", "Sur"], ["La Lagunita", "Oeste"], ["La Palmera", "Oeste"], ["La Paloma", "Sur"], ["La República", "Centro"], ["La Tablada", "Sur"], ["Larrea", "Noroeste"], ["Las Delicias", "Sudoeste"], ["Las Delicias Centro", "Sudoeste"], ["Las Flores", "Sudoeste"], ["Las Flores Este", "Sudoeste"], ["Las Heras", "Sur"], ["Latinoamérica", "Centro"], ["Libertad", "Oeste"], ["Lisandro de la Torre, Arroyito", "Norte"], ["Lomas de Alberdi", "Norte"], ["Los Eucaliptales", "Oeste"], ["Los Gráficos", "Noroeste"], ["Los Pasos", "Noroeste"], ["Los Pumitas", "Noroeste"], ["Los Unidos", "Noroeste"], ["Ludueña", "Noroeste"], ["Ludueña Sur", "Noroeste"], ["Luis Agote", "Centro"], ["Magnano", "Sur"], ["Mangrullo", "Sur"], ["Martin", "Centro"], ["Molino Blanco", "Sur"], ["Moreno", "Sur"], ["Ntra. Sra. de Lourdes", "Centro"], ["Nueva España", "Norte"], ["Nuevo Alberdi", "Norte"], ["Nuevo Alberdi Oeste", "Norte"], ["Palos Verdes", "Noroeste"], ["Parque", "Centro"], ["Parque Casas", "Norte"], ["Parque Field", "Norte"], ["Parque Habitacional Ibarlucea", "Norte"], ["Piamonte", "Sudoeste"], ["Pichincha / Alberto Olmedo", "Centro"], ["Plata", "Sudoeste"], ["Polledo", "Norte"], ["Puente Gallego", "Sudoeste"], ["Puerto Norte", "Norte"], ["Quinta", "Oeste"], ["Refinerí­a", "Norte"], ["República de la Sexta", "Centro"], ["Roberto Fontanarosa", "Norte"], ["Roca", "Oeste"], ["Roque Saenz Peña", "Sur"], ["Roullión y Seguí", "Oeste"], ["Rucci", "Norte"], ["Saladillo", "Sur"], ["Saladillo Sur", "Sur"], ["San Eduardo", "Noroeste"], ["San Francisco Solano", "Sudoeste"], ["San Francisquito", "Sudoeste"], ["San Martín A", "Sudoeste"], ["San Martí­n Sur", "Sur"], ["Santa Lucía Viejo", "Noroeste"], ["Santa Lucí­a", "Oeste"], ["Santa Teresita", "Sudoeste"], ["Sarmiento", "Norte"], ["Sector Industrial Oeste", "Oeste"], ["Sorrento y Cullen", "Noroeste"], ["Stella Maris", "Noroeste"], ["Supercemento", "Noroeste"], ["Tablada / Gral. San Martín", "Sur"], ["Tango", "Noroeste"], ["Tiro Suizo", "Sur"], ["Toba", "Oeste"], ["Travesia", "Norte"], ["Triángulo y Moderno", "Oeste"], ["Tío Rolo", "Sudoeste"], ["Unión", "Norte"], ["Unión y Parque Casas", "Norte"], ["Villa Manuelita", "Sur"], ["Villa Urquiza", "Oeste"], ["Vía Honda", "Oeste"]];
+const AREAS = ["Intendencia","Jefatura de Gabinete","Secretaría General de la Intendencia","Secretaría de Gobierno","Secretaría de Desarrollo Humano y Hábitat","Secretaría de Cultura y Educación","Secretaría de Deporte y Turismo","Secretaría de Salud Pública","Secretaría de Hacienda y Economía","Secretaría de Desarrollo Económico","Secretaría de Movilidad","Secretaría de Ambiente y Espacio Público","Secretaría de Obras Públicas y Planeamiento","Secretaría de Igualdad, Género y Derechos Humanos","Secretaría de Control y Convivencia","Secretaría de Cercanía y Gestión Ciudadana","Ente de la Movilidad","FAE","Costanera Rosario","MOVI","SUMAR","Banco Municipal","Autódromo Rosario","Ente de Turismo","Servicio Público de la Vivienda y el Hábitat"];
+const TEMAS = ["Deporte","Ecología","Infancias","Animales","Arte y Cultura","Urbanismo","Movilidad","Arquitectura","Tecnología","Inteligencia Artificial","Educación","Seguridad y Orden","Justicia","Economía","Leyes","Adultos Mayores","Juventudes","Salud y bienestar","Psicología","Discapacidad e Integración","Asociaciones Civiles","Vecinalismo","Comercio","Industria","Desarrollo Económico","Derechos Humanos","Economía Social","Ferias","Emprendedores","Clubes","Políticas Públicas","Espacios Públicos","Río y Naturaleza","Mejora de procesos","Datos abiertos","Investigación","Rosario Autónoma","ONG y Solidaridad","Otro"];
+const ACTS = ["Equipos de trabajo del Plan de Gobierno","Rondas de escucha ciudadana","Divulgación de la gestión en barrios","Otra (recomendá una)"];
+const $ = id => document.getElementById(id);
+const FUERA = "Vivo fuera de Rosario";
+
+const bs = $("barrio");
+BARRIOS.forEach(([n,d])=>{const o=new Option(n,n);o.dataset.d=d;bs.add(o)});
+bs.add(Object.assign(new Option(FUERA,FUERA),{}));
+bs.onchange=()=>{const o=bs.selectedOptions[0];$("distrito").value=!bs.value?"":bs.value===FUERA?"Fuera de Rosario":(o.dataset.d||"")};
+
+AREAS.forEach(a=>$("area").add(new Option(a,a)));
+$("area").add(new Option("Otra área o ente","Otra"));
+$("area").onchange=()=>$("area-otro").classList.toggle("on",$("area").value==="Otra");
+
+function chips(el,list,name,cls){list.forEach((t,i)=>{const l=document.createElement("label");l.className="opt";l.innerHTML='<input type="checkbox" name="'+name+'"><span></span>';l.firstChild.value=t;l.lastChild.textContent=t;el.appendChild(l)})}
+chips($("temas"),TEMAS,"tema");chips($("acts"),ACTS,"act");
+$("temas").addEventListener("change",()=>{const c=[...document.querySelectorAll('input[name=tema]:checked')];$("cnt-temas").textContent=c.length+(c.length===1?" elegida":" elegidas");$("tema-otro").classList.toggle("on",c.some(x=>x.value==="Otro"))});
+$("acts").addEventListener("change",()=>{$("act-otra").classList.toggle("on",[...document.querySelectorAll('input[name=act]:checked')].some(x=>x.value.startsWith("Otra")))});
+$("nac").max=new Date().toISOString().slice(0,10);
+if(!ENDPOINT)$("demo").style.display="block";
+
+document.addEventListener("input",e=>e.target.closest(".bad")?.classList.remove("bad"));document.addEventListener("change",e=>e.target.closest(".bad")?.classList.remove("bad"));
+function mark(id,bad){$(id).classList.toggle("bad",bad);return bad}
+const vals=n=>[...document.querySelectorAll('input[name='+n+']:checked')].map(x=>x.value);
+
+$("f").addEventListener("submit",async e=>{
+  e.preventDefault();$("gerr").style.display="none";
+  const v=id=>$(id).value.trim();
+  const tel=v("tel").replace(/[^\d]/g,"");
+  const nac=$("nac").value;
+  let bad=[
+    mark("g-nombre",!v("nombre")),mark("g-apellido",!v("apellido")),mark("g-barrio",!bs.value),
+    mark("g-nac",!nac||nac>$("nac").max||nac<"1920-01-01"),
+    mark("g-sexo",!vals("sexo").length),
+    mark("g-area",!$("area").value||($("area").value==="Otra"&&!v("area-otro"))),
+    mark("g-funcion",!v("funcion")),mark("g-tel",tel.length<8||tel.length>15),
+    mark("g-email",!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v("email"))),
+    mark("g-temas",!vals("tema").length),mark("g-acts",!vals("act").length)
+  ];
+  if(bad.some(Boolean)){document.querySelector(".bad")?.scrollIntoView({behavior:"smooth",block:"center"});return}
+  if($("web").value)return; // honeypot
+  const d={
+    fecha_envio:new Date().toISOString(),nombre:v("nombre"),apellido:v("apellido"),barrio:bs.value,distrito:$("distrito").value,
+    fecha_nacimiento:nac,sexo:vals("sexo")[0],area:$("area").value==="Otra"?"Otra: "+v("area-otro"):$("area").value,
+    funcion:v("funcion"),telefono:v("tel"),email:v("email"),
+    tematicas:vals("tema").map(t=>t==="Otro"?"Otro: "+(v("tema-otro")||"sin detallar"):t).join(", "),
+    actividades:vals("act").map(t=>t.startsWith("Otra")?"Otra: "+(v("act-otra")||"sin detallar"):t).join(", "),
+    idea:v("idea")
+  };
+  const b=$("send");b.disabled=true;b.textContent="Enviando…";
+  try{
+    if(ENDPOINT){await fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)})}
+    $("f").style.display="none";$("demo").style.display="none";$("ok").style.display="block";window.scrollTo({top:0,behavior:"smooth"});
+  }catch(err){$("gerr").textContent="No pudimos enviar tu respuesta. Revisá tu conexión e intentá de nuevo.";$("gerr").style.display="block";b.disabled=false;b.textContent="Enviar"}
+});
+</script>
+</body>
+</html>
